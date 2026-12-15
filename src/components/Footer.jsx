@@ -19,6 +19,11 @@ export default function Footer() {
     <div className="footer-contact">
       <h4>Visit / Contact</h4>
       <a className="footer-address" href={business.directionsUrl} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden="true"/><span>{business.address}</span></a>
+      <div className="footer-phone-list" aria-label="Phone numbers">
+        {business.phoneNumbers.map((phone, index) => (
+          <a key={phone.digits} href={getCallUrl(index)}><Phone size={15} aria-hidden="true"/><span>{phone.display}</span></a>
+        ))}
+      </div>
       <div className="footer-contact-actions" role="group" aria-label="Contact options">
         <a className="footer-contact-button" href={getCallUrl()} aria-label={`Call ${business.name}`}><Phone size={17} aria-hidden="true"/><span>Call</span></a>
         <a className="footer-contact-button footer-whatsapp-button" href={buildWhatsAppSupportUrl()} target="_blank" rel="noreferrer" aria-label={`Message ${business.name} on WhatsApp`}><WhatsAppIcon size={18}/><span>WhatsApp</span></a>

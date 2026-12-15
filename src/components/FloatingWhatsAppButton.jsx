@@ -1,4 +1,4 @@
-import { Phone } from 'lucide-react'
+import { PhoneCall } from 'lucide-react'
 import { business } from '../config/business'
 import { buildWhatsAppSupportUrl, getCallUrl } from '../services/whatsappService'
 import WhatsAppIcon from './WhatsAppIcon'
@@ -11,7 +11,7 @@ export default function FloatingWhatsAppButton() {
       aria-label={`Call ${business.name}`}
       title={`Call ${business.name}`}
     >
-      <Phone size={26} aria-hidden="true"/>
+      <PhoneCall size={26} strokeWidth={2.4} aria-hidden="true"/>
     </a>
     <a
       className="floating-contact-button floating-whatsapp"

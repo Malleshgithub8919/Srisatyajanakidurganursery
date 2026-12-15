@@ -159,6 +159,11 @@ export function Contact() {
       <div className="contact-panel">
         <h2>{business.name}</h2><p>{business.teluguName}</p><p>{business.address}</p>
         <a className="text-link" href={business.directionsUrl} target="_blank" rel="noreferrer">Get directions</a>
+        <div className="contact-phone-list" aria-label="Phone numbers">
+          {business.phoneNumbers.map((phone, index) => (
+            <a key={phone.digits} href={getCallUrl(index)}><Phone size={16}/> {phone.display}</a>
+          ))}
+        </div>
         <div className="hero-buttons">
           <a className="button" href={getCallUrl()}><Phone size={18}/> Call Nursery</a>
           <a className="button button-whatsapp" href={buildWhatsAppSupportUrl()} target="_blank" rel="noreferrer"><WhatsAppIcon size={18}/> WhatsApp Nursery</a>

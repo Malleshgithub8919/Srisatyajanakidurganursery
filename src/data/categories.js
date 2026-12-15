@@ -9,9 +9,4 @@ export const categories = [
   { id: 'medicinal', name: 'Medicinal Plants', description: 'Herbal and traditional plants' },
   { id: 'vegetable', name: 'Vegetable Plants', description: 'Vegetable seedlings' },
   { id: 'bonsai', name: 'Bonsai Plants', description: 'Miniature decorative trees' },
-  { id: 'cactus', name: 'Cactus & Succulents', description: 'Low-water ornamental plants' },
-  { id: 'bamboo', name: 'Bamboo Plants', description: 'Clumping and ornamental bamboo' },
-  { id: 'climbers', name: 'Creepers & Climbers', description: 'Climbing and trailing plants' },
-  { id: 'lawn', name: 'Lawn & Grass', description: 'Grass and ground cover for lawns' },
-  { id: 'exotic', name: 'Exotic Plants', description: 'Distinctive plants from around the world' },
 ]

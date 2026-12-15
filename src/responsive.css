@@ -38,6 +38,9 @@ html.site-motion-ready .site-reveal:not(.is-visible){opacity:0;transform:transla
 .footer-navigation a:hover{color:#fff3c4;transform:translateX(3px)}
 .footer-contact .footer-address{display:flex;align-items:flex-start;gap:10px;color:#dce8dd;font-size:13px;line-height:1.75}
 .footer-address svg{flex:0 0 18px;margin-top:3px;color:#dfc26b}
+.footer-phone-list{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.footer-phone-list a{display:flex;align-items:center;gap:8px;color:#dce8dd}
+.footer-phone-list svg{flex:0 0 15px;color:#dfc26b}
 .footer-contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .footer .footer-contact-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 14px;border:1px solid #ffffff3d;border-radius:8px;background:#ffffff12;color:#fff;font-size:13px;font-weight:600;line-height:1}
 .footer .footer-whatsapp-button{background:#138b51;border-color:#138b51}
@@ -72,7 +75,9 @@ html.site-motion-ready .site-reveal:not(.is-visible){opacity:0;transform:transla
 .gallery-lightbox-next{right:8px}
 .page-wrap,.section,.footer,.contact-content,.about-intro,.about-values,.about-reasons,.about-visit,.detail-layout,.plant-grid,.category-grid,.gallery-grid,.blog-card-grid,.gardening-category-grid,.care-guide-grid,.gardening-tips-grid,.gardening-gallery-grid,.reviews-layout{min-width:0}
 .site-header nav a{white-space:nowrap}
-.floating-contact-actions{display:none}
+.floating-contact-actions{display:grid;position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:20;gap:10px}
+.floating-contact-actions .floating-call{grid-row:1}
+.floating-contact-actions .floating-whatsapp{grid-row:2}
 .floating-contact-button{display:grid;place-items:center;width:58px;height:58px;border:2px solid #fff;border-radius:50%;color:#fff;box-shadow:0 5px 18px #173a2866}
 .floating-call{background:#285d3d}
 .floating-whatsapp{background:#25d366}
@@ -95,6 +100,8 @@ html.site-motion-ready .site-reveal:not(.is-visible){opacity:0;transform:transla
 
 @media(max-width:768px){
   .floating-contact-actions{display:grid;position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:20;gap:10px}
+  .floating-contact-actions .floating-call{grid-row:1}
+  .floating-contact-actions .floating-whatsapp{grid-row:2}
   body{padding-bottom:144px}
   .section,.page-wrap{padding:50px 5%}
   .hero{min-height:480px;padding:64px 7%}

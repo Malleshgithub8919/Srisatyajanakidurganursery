@@ -71,6 +71,7 @@ export function buildWhatsAppBlogUrl(articleTitle) {
   return `https://wa.me/${business.whatsappDigits}?text=${encodeURIComponent(message)}`
 }
 
-export function getCallUrl() {
-  return `tel:+${business.whatsappDigits}`
+export function getCallUrl(index = 0) {
+  const phone = business.phoneNumbers[index] || business.phoneNumbers[0]
+  return `tel:+${phone.digits}`
 }

@@ -13,6 +13,7 @@ import '../about.css'
 import '../faq.css'
 
 const bannerImages = [
+  { src: '/banners/nursery-brand-banner.png', alt: 'Sri Satyajanaki Durga Nursery Gardens brand banner with nursery, plants and greenery' },
   { src: '/banners/nursery-branded-entrance.png', alt: 'Sri Satyajanaki Durga Nursery Gardens branded entrance' },
   { src: '/banners/nursery-slide-2.jpg', alt: 'Sri Satyajanaki Durga Nursery Gardens with Ganapathi' },
   { src: '/banners/nursery-slide-1.jpg', alt: 'Flowering plants at the nursery' },
@@ -55,7 +56,7 @@ export default function Home() {
 
     const intervalId = window.setInterval(() => {
       setActiveBanner(current => (current + 1) % bannerImages.length)
-    }, 2000)
+    }, 5000)
 
     return () => window.clearInterval(intervalId)
   }, [])

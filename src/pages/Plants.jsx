@@ -31,6 +31,7 @@ const nurseryPlantPhotos = [
   { src: '/plants/ornamental-bonsai.png', name: 'Ornamental bonsai' },
   { src: '/plants/nursery-topiary-collection.png', name: 'Topiary collection at the nursery' },
   { src: '/plants/round-canopy-topiary.png', name: 'Wide-canopy topiary tree' },
+  { src: '/plants/dragon-fruit-plant.png', name: 'Dragon fruit growing on its plant' },
   { src: '/plants/dragon-fruit-ripe.png', name: 'Dragon fruit growing on its plant' },
   { src: '/plants/dragon-fruit-flower.png', name: 'Dragon fruit flower' },
   { src: '/plants/shaped-topiary-tree.png', name: 'Shaped ornamental tree' },
@@ -46,7 +47,7 @@ function PlantsBanner() {
 
     const intervalId = window.setInterval(() => {
       setActiveIndex(current => (current + 1) % plantsBannerImages.length)
-    }, 2000)
+    }, 5000)
 
     return () => window.clearInterval(intervalId)
   }, [])
@@ -90,18 +91,37 @@ export default function Plants() {
   useEffect(() => {
     setCategory(params.get('category') || 'all')
   }, [params])
-  const filtered = useMemo(()=>plants.filter(p=>(category==='all'||p.category===category)&&`${p.name} ${p.teluguName || ''} ${p.scientificName || ''}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())).sort((a,b)=>a.name.localeCompare(b.name)),[query,category])
+  const filtered = useMemo(()=>plants.filter(p=>(category==='all'||p.category===category||p.additionalCategories?.includes(category))&&`${p.name} ${p.teluguName || ''} ${p.scientificName || ''}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())).sort((a,b)=>a.name.localeCompare(b.name)),[query,category])
+  const activeCategoryName = categories.find(item => item.id === category)?.name || 'All Plants'
   return <main className="page-wrap plants-page">
     <PlantsBanner/>
+    <section className="catalog-intro" aria-labelledby="catalog-heading">
+      <div className="catalog-intro-copy">
+        <p className="eyebrow">OUR COLLECTION</p>
+        <h2 id="catalog-heading">Find the right plant for your space</h2>
+        <p>Search by name or browse a category to explore our plants. Contact us to confirm current availability.</p>
+      </div>
+      <div className="catalog-count" aria-live="polite">
+        <strong>{filtered.length}</strong>
+        <span>{filtered.length === 1 ? 'plant' : 'plants'} in this collection</span>
+      </div>
+    </section>
     <div className="catalog-tools" id="plant-catalog">
       <label className="search-box">
         <Search size={18} aria-hidden="true"/>
-        <input type="search" aria-label="Search plants by name" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search by plant name, Telugu name or scientific name"/>
+        <input type="search" aria-label="Search plants by name" aria-describedby="plant-result-summary" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search by plant name, Telugu name or scientific name"/>
       </label>
     </div>
     <div className="category-filters" aria-label="Filter plants by category">
       <button type="button" className={category==='all'?'active':''} aria-pressed={category==='all'} onClick={()=>setCategory('all')}>All Plants</button>
       {categories.map(c=><button type="button" className={category===c.id?'active':''} aria-pressed={category===c.id} key={c.id} onClick={()=>setCategory(c.id)}>{c.name}</button>)}
+    </div>
+    <div className="catalog-results">
+      <p id="plant-result-summary" aria-live="polite">
+        Showing <strong>{filtered.length}</strong> {filtered.length === 1 ? 'plant' : 'plants'} in <strong>{activeCategoryName}</strong>
+        {query.trim() && <> matching “{query.trim()}”</>}
+      </p>
+      {(query.trim() || category !== 'all') && <button type="button" onClick={()=>{setQuery('');setCategory('all')}}>Clear search and filters</button>}
     </div>
     {filtered.length
       ? <div className="plant-grid">{filtered.map(p=><PlantCard key={p.id} plant={p}/>)}</div>
