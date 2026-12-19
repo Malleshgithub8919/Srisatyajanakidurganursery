@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import OptimizedImage from './OptimizedImage'
+import { webpImageSrc } from '../services/images'
 import '../page-banner.css'
 
 export default function PageBannerCarousel({ label, eyebrow, title, subtitle, images }) {
@@ -20,12 +22,14 @@ export default function PageBannerCarousel({ label, eyebrow, title, subtitle, im
         key={image.src}
         className={`page-banner-carousel-slide${index === activeIndex ? ' is-active' : ''}`}
         aria-hidden={index !== activeIndex}
-        style={{ '--banner-image': `url("${image.src}")` }}
+        style={{ '--banner-image': `url("${webpImageSrc(image.src)}")` }}
       >
-        <img
+        <OptimizedImage
           className="page-banner-carousel-image"
           src={image.src}
           alt={image.alt}
+          loading={index === activeIndex ? 'eager' : 'lazy'}
+          fetchPriority={index === activeIndex ? 'high' : 'auto'}
           style={image.objectFit ? { objectFit: image.objectFit } : undefined}
         />
       </div>)}

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink } from 'react-router'
 import { Menu, X } from 'lucide-react'
 import { navigationLinks } from '../data/navigation'
 import Brand from './Brand'

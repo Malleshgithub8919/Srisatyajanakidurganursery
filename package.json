@@ -4,18 +4,22 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/optimize-images.js",
     "dev": "vite",
-    "build": "vite build",
+    "prebuild": "node scripts/optimize-images.js",
+    "build": "vite build && node scripts/prerender.js && node scripts/generate-seo-files.js && node scripts/audit-seo.js",
+    "seo:audit": "node scripts/audit-seo.js",
     "preview": "vite preview"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.28.0"
+    "react-router": "^7.18.8"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
+    "sharp": "^0.35.6",
     "vite": "^6.0.5"
   },
   "allowScripts": {

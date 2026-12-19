@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router'
 import { ArrowRight, Search } from 'lucide-react'
 import { plants } from '../data/plants'
 import { categories } from '../data/categories'
 import PlantCard from '../components/PlantCard'
+import OptimizedImage from '../components/OptimizedImage'
 
 const plantsBannerImages = [
   { src: '/plants-banner/grow-your-green-space.png', alt: 'Rows of flowering plants and nursery greenery' },
@@ -62,7 +63,7 @@ function PlantsBanner() {
         aria-label={`${index + 1} of ${plantsBannerImages.length}`}
         aria-hidden={index !== activeIndex}
       >
-        <img src={image.src} alt={image.alt} />
+        <OptimizedImage src={image.src} alt={image.alt} loading={index === activeIndex ? 'eager' : 'lazy'} fetchPriority={index === activeIndex ? 'high' : 'auto'}/>
       </figure>)}
     </div>
     <div className="plants-hero-copy">
@@ -87,7 +88,7 @@ function PlantsBanner() {
 export default function Plants() {
   const [params] = useSearchParams()
   const [query,setQuery] = useState('')
-  const [category,setCategory] = useState(params.get('category') || 'all')
+  const [category,setCategory] = useState('all')
   useEffect(() => {
     setCategory(params.get('category') || 'all')
   }, [params])
@@ -132,7 +133,7 @@ export default function Plants() {
       </div>
       <div className="nursery-plants-grid">
         {nurseryPlantPhotos.map(photo => <figure key={photo.src}>
-          <img src={photo.src} alt={photo.name} loading="lazy"/>
+          <OptimizedImage src={photo.src} alt={photo.name}/>
           <figcaption>{photo.name}</figcaption>
         </figure>)}
       </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { ArrowRight, Leaf } from 'lucide-react'
 import { categories } from '../data/categories'
 import { plants } from '../data/plants'
@@ -11,6 +11,7 @@ import { faqs } from '../data/faqs'
 import { buildWhatsAppSupportUrl } from '../services/whatsappService'
 import '../about.css'
 import '../faq.css'
+import OptimizedImage from '../components/OptimizedImage'
 
 const bannerImages = [
   { src: '/banners/nursery-brand-banner.png', alt: 'Sri Satyajanaki Durga Nursery Gardens brand banner with nursery, plants and greenery' },
@@ -85,15 +86,18 @@ export default function Home() {
     }
   }, [])
 
-  return <>
+  return <main className="home-page-content">
     <section className="hero hero-carousel" aria-label="Nursery banner slideshow">
+      <h1 className="visually-hidden">Sri Satyajanaki Durga Nursery Gardens in Kadiam</h1>
       <div className="hero-banner-slides">
-        {bannerImages.map((image, index) => <img
+        {bannerImages.map((image, index) => <OptimizedImage
           key={image.src}
           src={image.src}
           alt={image.alt}
           aria-hidden={index !== activeBanner}
           className={`hero-banner-slide${index === activeBanner ? ' hero-banner-slide-active' : ''}`}
+          loading={index === activeBanner ? 'eager' : 'lazy'}
+          fetchPriority={index === activeBanner ? 'high' : 'auto'}
         />)}
       </div>
     </section>
@@ -117,7 +121,7 @@ export default function Home() {
           <p>From beautifully shaped decorative trees to vibrant flowering plants and healthy fruit plants, we provide plants that add beauty, freshness, and life to every space.</p>
         </div>
         <div className="about-photos">
-          <img className="about-photo-main" src="/about/decorative-topiary.jpg" alt="Decorative topiary trees at Sri Satyajanaki Durga Nursery Gardens" loading="lazy"/>
+          <OptimizedImage className="about-photo-main" src="/about/decorative-topiary.jpg" alt="Decorative topiary trees at Sri Satyajanaki Durga Nursery Gardens"/>
         </div>
       </div>
       <div className="about-values home-reveal">
@@ -144,7 +148,7 @@ export default function Home() {
       </div>
       <div className="home-nursery-photo-grid">
         {homeNurseryPhotos.map(photo => <Link className="home-reveal-item" to="/gallery" key={photo.src}>
-          <img src={photo.src} alt={photo.alt} loading="lazy"/>
+          <OptimizedImage src={photo.src} alt={photo.alt}/>
         </Link>)}
       </div>
     </section>
@@ -155,7 +159,7 @@ export default function Home() {
       </div>
       <div className="home-landscaping-grid">
         {landscapingPhotos.map(photo => <Link className="home-reveal-item" to="/gallery" key={photo.src}>
-          <img src={photo.src} alt={photo.alt} loading="lazy"/>
+          <OptimizedImage src={photo.src} alt={photo.alt}/>
         </Link>)}
       </div>
     </section>
@@ -166,7 +170,7 @@ export default function Home() {
     <section className="section section-soft">
       <div className="section-heading home-reveal"><div><p className="eyebrow">NURSERY PICKS</p><h2>Featured plants</h2></div><Link to="/plants" className="text-link">Browse catalogue <ArrowRight size={16}/></Link></div>
       <div className="home-featured-photos" role="group" aria-label="Featured flower and nursery photos">
-        {featuredPhotos.map(photo => <img className="home-reveal-item" key={photo.src} src={photo.src} alt={photo.alt} loading="lazy"/>)}
+        {featuredPhotos.map(photo => <OptimizedImage className="home-reveal-item" key={photo.src} src={photo.src} alt={photo.alt}/>)}
       </div>
       <div className="plant-grid home-featured-card-grid">{plants.filter(plant => plant.id !== 'snake-plant').slice(0,2).map(plant=><PlantCard className="home-reveal-item" key={plant.id} plant={plant}/>)}</div>
     </section>
@@ -175,7 +179,7 @@ export default function Home() {
         <div><p className="eyebrow">OUR GALLERY</p><h2 id="home-gallery-title">See life at the nursery</h2></div>
         <Link to="/gallery" className="text-link">View full gallery <ArrowRight size={16}/></Link>
       </div>
-      <div className="home-gallery-grid">{galleryPreview.map(photo => <Link className="home-reveal-item" to="/gallery" key={photo.src}><img src={photo.src} alt={photo.alt} loading="lazy"/></Link>)}</div>
+      <div className="home-gallery-grid">{galleryPreview.map(photo => <Link className="home-reveal-item" to="/gallery" key={photo.src}><OptimizedImage src={photo.src} alt={photo.alt}/></Link>)}</div>
     </section>
     <section className="section section-soft home-faq-preview" aria-labelledby="home-faq-title">
       <div className="section-heading home-reveal">
@@ -188,5 +192,5 @@ export default function Home() {
       <Leaf size={30}/><div><p className="eyebrow light">NEED HELP CHOOSING?</p><h2>Let's find the right plants for your space.</h2><p>Contact the nursery to check current varieties, prices and availability.</p></div>
       <a className="button button-light" href={buildWhatsAppSupportUrl()} target="_blank" rel="noreferrer"><WhatsAppIcon size={17}/> Ask on WhatsApp</a>
     </section>
-  </>
+  </main>
 }

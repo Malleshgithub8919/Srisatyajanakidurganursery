@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { gardeningCategories, gardeningGallery, gardeningTips, plantCareGuides } from '../data/gardening'
 import { buildWhatsAppGardeningUrl } from '../services/whatsappService'
 import WhatsAppIcon from '../components/WhatsAppIcon'
+import OptimizedImage from '../components/OptimizedImage'
 import '../gardening.css'
 
 const gardeningBannerImages = [
@@ -40,12 +41,14 @@ export default function Gardening() {
         <a className="button" href="#gardening-categories">Explore Gardening Ideas <ArrowRight size={17}/></a>
       </div>
       <div className="gardening-hero-slides" aria-label="Gardening at the nursery">
-        {gardeningBannerImages.map((image, index) => <img
+        {gardeningBannerImages.map((image, index) => <OptimizedImage
           key={image.src}
           className={`gardening-hero-image${index === activeBanner ? ' is-active' : ''}`}
           src={image.src}
           alt={image.alt}
           aria-hidden={index !== activeBanner}
+          loading={index === activeBanner ? 'eager' : 'lazy'}
+          fetchPriority={index === activeBanner ? 'high' : 'auto'}
         />)}
       </div>
     </section>
@@ -54,7 +57,7 @@ export default function Gardening() {
       <div className="section-heading"><div><p className="eyebrow">FIND YOUR INSPIRATION</p><h2>Gardening for Every Space</h2></div></div>
       <div className="gardening-category-grid">
         {gardeningCategories.map(category => <article className="gardening-category-card" key={category.id}>
-          <img src={category.image} alt={category.alt} loading="lazy"/>
+          <OptimizedImage src={category.image} alt={category.alt}/>
           <div className="gardening-card-content"><h3>{category.title}</h3><p>{category.description}</p>
             <details><summary>Learn More <ArrowRight size={15}/></summary><p>{category.learnMore}</p></details>
           </div>
@@ -76,7 +79,7 @@ export default function Gardening() {
       <div className="section-heading"><div><p className="eyebrow">SMALL STEPS, HEALTHY GARDENS</p><h2>Gardening Tips</h2></div></div>
       <div className="gardening-tips-grid">
         {gardeningTips.map(tip => <article className="gardening-tip-card" key={tip.title}>
-          <img src={tip.image} alt={tip.alt} loading="lazy"/>
+          <OptimizedImage src={tip.image} alt={tip.alt}/>
           <div><h3>{tip.title}</h3><p>{tip.description}</p></div>
         </article>)}
       </div>
@@ -85,7 +88,7 @@ export default function Gardening() {
     <section className="gardening-section gardening-gallery-section">
       <div className="section-heading"><div><p className="eyebrow">A LOOK AROUND OUR NURSERY</p><h2>Gardening Gallery</h2><p>Photos from Sri Satyajanaki Durga Nursery Gardens.</p></div></div>
       <div className="gardening-gallery-grid">
-        {gardeningGallery.map(photo => <figure key={photo.image}><img src={photo.image} alt={photo.alt} loading="lazy"/></figure>)}
+        {gardeningGallery.map(photo => <figure key={photo.image}><OptimizedImage src={photo.image} alt={photo.alt}/></figure>)}
       </div>
     </section>
 

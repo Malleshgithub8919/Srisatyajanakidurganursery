@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
+import OptimizedImage from './OptimizedImage'
 
 function formatPublishedDate(date) {
   return new Intl.DateTimeFormat('en-IN', {
@@ -12,7 +13,7 @@ function formatPublishedDate(date) {
 export default function BlogCard({ blog, featured = false }) {
   return <article className={`blog-card${featured ? ' blog-card-featured' : ''}`}>
     <div className="blog-card-image">
-      <img src={blog.image} alt={blog.imageAlt} loading={featured ? 'eager' : 'lazy'}/>
+      <OptimizedImage src={blog.image} alt={blog.imageAlt} loading={featured ? 'eager' : 'lazy'} fetchPriority={featured ? 'high' : 'auto'}/>
     </div>
     <div className="blog-card-content">
       <div className="blog-card-meta">

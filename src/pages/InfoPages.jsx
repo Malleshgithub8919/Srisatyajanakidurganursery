@@ -4,6 +4,7 @@ import { business } from '../config/business'
 import { buildWhatsAppSupportUrl, getCallUrl } from '../services/whatsappService'
 import WhatsAppIcon from '../components/WhatsAppIcon'
 import PageBannerCarousel from '../components/PageBannerCarousel'
+import OptimizedImage from '../components/OptimizedImage'
 import { nurseryPageBannerImages } from '../data/pageBannerImages'
 import OrderForm from './OrderForm'
 import Reviews from './Reviews'
@@ -56,7 +57,7 @@ export function About() {
         <p>Our nursery aims to bring nature closer to every home, garden, farm and landscape. We offer a wide variety of plants, including flowering plants, indoor plants, outdoor plants, fruit plants, ornamental plants, avenue trees, palms and many more varieties.</p>
         <p>Whether you are looking to decorate your home, develop a beautiful garden, grow fruit plants or enhance a landscaping project, we are here to help you find suitable plants.</p>
       </div>
-      <div className="about-photos"><img className="about-photo-main" src="/about/nursery-beds.png" alt="Rows of colorful plants at the nursery" loading="lazy"/><img className="about-photo-detail" src="/about/flowering-plants.png" alt="Flowering plants available at the nursery" loading="lazy"/></div>
+      <div className="about-photos"><OptimizedImage className="about-photo-main" src="/about/nursery-beds.png" alt="Rows of colorful plants at the nursery"/><OptimizedImage className="about-photo-detail" src="/about/flowering-plants.png" alt="Flowering plants available at the nursery"/></div>
     </section>
     <section className="about-values">
       <article><h2>Our Mission</h2><p>Our mission is to encourage greenery, support gardening enthusiasts and make a wide variety of plants accessible to everyone.</p></article>
@@ -132,7 +133,7 @@ export function Gallery(){
     <PageBannerCarousel label="Nursery gallery" eyebrow="INSIDE OUR NURSERY" title="Gallery" subtitle="A look at our nursery, plant collection and green spaces." images={nurseryPageBannerImages}/>
     <div className="gallery-grid">{galleryPhotos.map(([file,alt], index)=><figure className="gallery-item" key={file}>
       <button className="gallery-preview-button" type="button" onClick={() => setActivePhotoIndex(index)} aria-label={`View ${alt}`}>
-        <img src={`/gallery/${file}`} alt={alt} loading="lazy"/>
+        <OptimizedImage src={`/gallery/${file}`} alt={alt}/>
       </button>
     </figure>)}</div>
     <section className="cta gallery-contact-cta">
@@ -144,7 +145,7 @@ export function Gallery(){
         <button className="gallery-lightbox-control gallery-lightbox-close" type="button" ref={closeButtonRef} onClick={() => setActivePhotoIndex(null)} aria-label="Close photo preview"><X size={24}/></button>
         <button className="gallery-lightbox-control gallery-lightbox-previous" type="button" onClick={() => changePhoto(-1)} aria-label="Previous photo"><ChevronLeft size={28}/></button>
         <figure className="gallery-lightbox-figure">
-          <img src={`/gallery/${activePhoto[0]}`} alt={activePhoto[1]}/>
+          <OptimizedImage src={`/gallery/${activePhoto[0]}`} alt={activePhoto[1]} loading="eager"/>
           <figcaption>{activePhoto[1]} <span>{activePhotoIndex + 1} / {galleryPhotos.length}</span></figcaption>
         </figure>
         <button className="gallery-lightbox-control gallery-lightbox-next" type="button" onClick={() => changePhoto(1)} aria-label="Next photo"><ChevronRight size={28}/></button>

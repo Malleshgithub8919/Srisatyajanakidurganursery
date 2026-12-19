@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { MapPin, Phone } from 'lucide-react'
 import { business } from '../config/business'
 import { navigationLinks } from '../data/navigation'

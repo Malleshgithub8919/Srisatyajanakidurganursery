@@ -1,11 +1,11 @@
 import { ArrowLeft, ArrowRight, Clock3 } from 'lucide-react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router'
 import BlogCard from '../components/BlogCard'
 import WhatsAppIcon from '../components/WhatsAppIcon'
+import OptimizedImage from '../components/OptimizedImage'
 import { blogs } from '../data/blogs'
 import { business } from '../config/business'
 import { buildWhatsAppBlogUrl } from '../services/whatsappService'
-import { usePageMetadata } from '../services/seo'
 import '../blog.css'
 
 function formatPublishedDate(date) {
@@ -19,11 +19,6 @@ function formatPublishedDate(date) {
 export default function BlogDetails() {
   const { slug } = useParams()
   const blog = blogs.find(article => article.slug === slug)
-
-  usePageMetadata(
-    blog ? `${blog.title} | Gardening Blog | ${business.name}` : `Blog Article | ${business.name}`,
-    blog?.description || 'Gardening and plant care articles from Sri Satyajanaki Durga Nursery Gardens in Kadiam, Andhra Pradesh.',
-  )
 
   if (!blog) return <Navigate to="/blog" replace/>
 
@@ -49,7 +44,7 @@ export default function BlogDetails() {
       </header>
 
       <figure className="blog-cover">
-        <img src={blog.image} alt={blog.imageAlt}/>
+        <OptimizedImage src={blog.image} alt={blog.imageAlt} loading="eager" fetchPriority="high"/>
         <figcaption>{blog.imageAlt}</figcaption>
       </figure>
 

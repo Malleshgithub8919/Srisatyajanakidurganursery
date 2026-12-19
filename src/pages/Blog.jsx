@@ -6,7 +6,6 @@ import WhatsAppIcon from '../components/WhatsAppIcon'
 import { blogCategories, blogs } from '../data/blogs'
 import { nurseryPageBannerImages } from '../data/pageBannerImages'
 import { buildWhatsAppSupportUrl } from '../services/whatsappService'
-import { usePageMetadata } from '../services/seo'
 import '../blog.css'
 
 function getArticleSearchText(blog) {
@@ -40,11 +39,6 @@ export default function Blog() {
       || blog.relatedCategories.includes(activeCategory)
     return matchesSearch && matchesCategory
   })
-
-  usePageMetadata(
-    'Gardening Blogs & Tips | Sri Satyajanaki Durga Nursery Gardens',
-    'Read practical gardening tips and plant care articles from Sri Satyajanaki Durga Nursery Gardens in Kadiam, Andhra Pradesh.',
-  )
 
   const articlesToShow = hasFilters
     ? matchingBlogs

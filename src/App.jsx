@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -11,6 +11,8 @@ import Blog from './pages/Blog'
 import BlogDetails from './pages/BlogDetails'
 import { About, Gallery, Contact } from './pages/InfoPages'
 import FloatingWhatsAppButton from './components/FloatingWhatsAppButton'
+import GoogleAnalytics from './components/GoogleAnalytics'
+import { RouteSEO } from './services/seo'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -70,6 +72,8 @@ export default function App() {
   return <>
     <ScrollToTop/>
     <PageScrollAnimations/>
+    <RouteSEO/>
+    <GoogleAnalytics/>
     <Header/>
     <Routes>
       <Route path="/" element={<Home/>}/>
