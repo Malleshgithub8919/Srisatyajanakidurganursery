@@ -177,7 +177,7 @@ export function getSeoHeadData(pathname, origin = siteOrigin) {
     ...page,
     canonicalUrl,
     imageUrl: absoluteUrl(imagePath, origin) || imagePath,
-    verification: import.meta.env.VITE_GOOGLE_SITE_VERIFICATION,
+    verification: import.meta.env.VITE_GOOGLE_SITE_VERIFICATION || 'plYto_kjPk6FPcokR2X0zOjfDGYMzlCgglxavgTk97o',
     structuredData: getStructuredData(route, page, canonicalUrl, origin),
   }
 }
