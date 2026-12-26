@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight, Leaf } from 'lucide-react'
 import { categories } from '../data/categories'
@@ -14,12 +14,13 @@ import '../faq.css'
 import OptimizedImage from '../components/OptimizedImage'
 
 const bannerImages = [
-  { src: '/banners/nursery-brand-banner.png', alt: 'Sri Satyajanaki Durga Nursery Gardens brand banner with nursery, plants and greenery' },
-  { src: '/banners/nursery-branded-entrance.png', alt: 'Sri Satyajanaki Durga Nursery Gardens branded entrance' },
-  { src: '/banners/nursery-slide-2.jpg', alt: 'Sri Satyajanaki Durga Nursery Gardens with Ganapathi' },
-  { src: '/banners/nursery-slide-1.jpg', alt: 'Flowering plants at the nursery' },
-  { src: '/banners/nursery-slide-3.jpg', alt: 'Aerial view of the nursery gardens' },
-  { src: '/banners/nursery-slide-5.jpg', alt: 'Colorful plants and flowering shrubs at the nursery' },
+  { src: '/banners/nursery-home-banner.png', alt: 'Sri Satya Janaki Durga Nursery Gardens wide promotional banner with nursery services and contact details', aspectRatio: '1729 / 576' },
+  { src: '/banners/nursery-branded-entrance.png', alt: 'Sri Satya Janaki Durga Nursery Gardens branded entrance', aspectRatio: '1140 / 540' },
+]
+
+const nurseryVideos = [
+  { src: '/videos/nursery-tour-1.mp4', alt: 'Sri Satya Janaki Durga Nursery Gardens video 1' },
+  { src: '/videos/nursery-tour-2.mp4', alt: 'Sri Satya Janaki Durga Nursery Gardens video 2' },
 ]
 
 const featuredPhotos = [
@@ -51,6 +52,13 @@ const landscapingPhotos = [
 
 export default function Home() {
   const [activeBanner, setActiveBanner] = useState(0)
+  const [activeVideo, setActiveVideo] = useState(0)
+  const videoRefs = useRef([])
+
+  const changeVideo = index => {
+    videoRefs.current[activeVideo]?.pause()
+    setActiveVideo(index)
+  }
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
@@ -87,8 +95,8 @@ export default function Home() {
   }, [])
 
   return <main className="home-page-content">
-    <section className="hero hero-carousel" aria-label="Nursery banner slideshow">
-      <h1 className="visually-hidden">Sri Satyajanaki Durga Nursery Gardens in Kadiam</h1>
+    <section className="hero hero-carousel" aria-label="Nursery banner slideshow" style={{ aspectRatio: bannerImages[activeBanner].aspectRatio }}>
+      <h1 className="visually-hidden">Sri Satya Janaki Durga Nursery Gardens in Kadiam</h1>
       <div className="hero-banner-slides">
         {bannerImages.map((image, index) => <OptimizedImage
           key={image.src}
@@ -101,12 +109,33 @@ export default function Home() {
         />)}
       </div>
     </section>
-    <section className="section nursery-video-section" aria-label="Nursery video">
-      <div className="nursery-video-frame home-reveal">
-        <video controls playsInline preload="metadata" aria-label="Nursery video">
-          <source src="/videos/nursery-tour.mp4" type="video/mp4" />
-          Your browser does not support video playback.
-        </video>
+    <section className="section nursery-video-section" aria-label="Nursery videos">
+      <div className="nursery-video-carousel">
+        <div className="nursery-video-track" style={{ transform: `translateX(-${activeVideo * 100}%)` }}>
+          {nurseryVideos.map((video, index) => <div className="nursery-video-slide" key={video.src} aria-hidden={index !== activeVideo}>
+            <div className="nursery-video-frame">
+              <video
+                ref={element => { videoRefs.current[index] = element }}
+                autoPlay={index === activeVideo}
+                muted
+                controls={index === activeVideo}
+                playsInline
+                preload={index === activeVideo ? 'metadata' : 'none'}
+                aria-label={video.alt}
+                tabIndex={index === activeVideo ? 0 : -1}
+                onEnded={() => setActiveVideo(current => (current + 1) % nurseryVideos.length)}
+              >
+                <source src={video.src} type="video/mp4" />
+                Your browser does not support video playback.
+              </video>
+            </div>
+          </div>)}
+        </div>
+      </div>
+      <div className="nursery-video-controls">
+        <button type="button" onClick={() => changeVideo((activeVideo + nurseryVideos.length - 1) % nurseryVideos.length)}>Previous video</button>
+        <p aria-live="polite">Video {activeVideo + 1} of {nurseryVideos.length}</p>
+        <button type="button" onClick={() => changeVideo((activeVideo + 1) % nurseryVideos.length)}>Next video</button>
       </div>
     </section>
     <section className="section section-soft home-about" aria-labelledby="home-about-title">
@@ -121,7 +150,7 @@ export default function Home() {
           <p>From beautifully shaped decorative trees to vibrant flowering plants and healthy fruit plants, we provide plants that add beauty, freshness, and life to every space.</p>
         </div>
         <div className="about-photos">
-          <OptimizedImage className="about-photo-main" src="/about/decorative-topiary.jpg" alt="Decorative topiary trees at Sri Satyajanaki Durga Nursery Gardens"/>
+          <OptimizedImage className="about-photo-main" src="/about/decorative-topiary.jpg" alt={`Decorative topiary trees at ${business.name}`}/>
         </div>
       </div>
       <div className="about-values home-reveal">

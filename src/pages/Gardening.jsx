@@ -86,7 +86,7 @@ export default function Gardening() {
     </section>
 
     <section className="gardening-section gardening-gallery-section">
-      <div className="section-heading"><div><p className="eyebrow">A LOOK AROUND OUR NURSERY</p><h2>Gardening Gallery</h2><p>Photos from Sri Satyajanaki Durga Nursery Gardens.</p></div></div>
+      <div className="section-heading"><div><p className="eyebrow">A LOOK AROUND OUR NURSERY</p><h2>Gardening Gallery</h2><p>Photos from Sri Satya Janaki Durga Nursery Gardens.</p></div></div>
       <div className="gardening-gallery-grid">
         {gardeningGallery.map(photo => <figure key={photo.image}><OptimizedImage src={photo.image} alt={photo.alt}/></figure>)}
       </div>

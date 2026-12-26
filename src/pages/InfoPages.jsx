@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, Phone, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Mail, Phone, X } from 'lucide-react'
 import { business } from '../config/business'
 import { buildWhatsAppSupportUrl, getCallUrl } from '../services/whatsappService'
 import WhatsAppIcon from '../components/WhatsAppIcon'
 import PageBannerCarousel from '../components/PageBannerCarousel'
 import OptimizedImage from '../components/OptimizedImage'
+import SocialBrandIcon from '../components/SocialBrandIcon'
 import { nurseryPageBannerImages } from '../data/pageBannerImages'
 import OrderForm from './OrderForm'
 import Reviews from './Reviews'
@@ -22,7 +23,7 @@ const galleryPhotos = [
   ['nursery-award-recognition.png', 'Recognition ceremony at the nursery'],
   ['nursery-philathropic-recognition.png', 'Philanthropic and nursery recognition ceremony'],
   ['national-excellence-award.png', 'National excellence award presented to Sri G. Gothanala Vara Prasad'],
-  ['nursery-1.png', 'Sri Satyajanaki Durga Nursery'],
+  ['nursery-1.png', 'Sri Satya Janaki Durga Nursery'],
   ['nursery-2.png', 'Plant collection at the nursery'],
   ['nursery-3.png', 'Nursery grounds'],
   ['nursery-4.png', 'Indoor plant varieties'],
@@ -160,11 +161,24 @@ export function Contact() {
       <div className="contact-panel">
         <h2>{business.name}</h2><p>{business.teluguName}</p><p>{business.address}</p>
         <a className="text-link" href={business.directionsUrl} target="_blank" rel="noreferrer">Get directions</a>
+        <h3>Services</h3>
+        <ul className="contact-business-list">{business.services.map(service => <li key={service}>{service}</li>)}</ul>
+        <h3>Contact persons</h3>
         <div className="contact-phone-list" aria-label="Phone numbers">
           {business.phoneNumbers.map((phone, index) => (
-            <a key={phone.digits} href={getCallUrl(index)}><Phone size={16}/> {phone.display}</a>
+            <a key={phone.digits} href={getCallUrl(index)}><Phone size={16}/><span><strong>{phone.name}</strong><br/>{phone.display}</span></a>
           ))}
         </div>
+        <a className="contact-email" href={`mailto:${business.email}`}><Mail size={16}/>{business.email}</a>
+        <h3>Websites</h3>
+        <ul className="contact-business-list">{business.websites.map(website => <li key={website.url}><a href={website.url} target="_blank" rel="noreferrer">{website.label}</a></li>)}</ul>
+        <h3>Social media</h3>
+        <ul className="contact-business-list contact-social-list">{business.socialMedia.map(profile => <li key={profile.platform}>
+          <a href={profile.url} target="_blank" rel="noreferrer">
+            <SocialBrandIcon platform={profile.platform} size={16}/>
+            <span>{profile.platform}: {profile.handle}</span>
+          </a>
+        </li>)}</ul>
         <div className="hero-buttons">
           <a className="button" href={getCallUrl()}><Phone size={18}/> Call Nursery</a>
           <a className="button button-whatsapp" href={buildWhatsAppSupportUrl()} target="_blank" rel="noreferrer"><WhatsAppIcon size={18}/> WhatsApp Nursery</a>
@@ -172,7 +186,7 @@ export function Contact() {
       </div>
       <section className="map-panel">
         <h2>Find us on Google Maps</h2>
-        <iframe title={`Google Maps - ${business.name}`} src="https://maps.google.com/maps?q=Sri+Satyajanaki+Durga+Nursery+Gardens%2C+Kadiyapulanka%2C+Kadiam%2C+Andhra+Pradesh+533126&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/>
+        <iframe title={`Google Maps - ${business.name}`} src={`https://maps.google.com/maps?q=${encodeURIComponent(`${business.name}, Kadiyapulanka, Kadiam, Andhra Pradesh 533126`)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/>
         <a className="text-link" href={business.directionsUrl} target="_blank" rel="noreferrer">Open in Google Maps</a>
       </section>
     </div>

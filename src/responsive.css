@@ -6,9 +6,9 @@ button,.button{touch-action:manipulation}
 .button{min-height:44px}
 .contact-icon-button{width:44px;height:44px;min-height:44px;display:grid;place-items:center;flex:0 0 44px;padding:0;border-radius:8px}
 img{max-width:100%}
-.brand-logo{width:48px;height:48px;flex:0 0 48px;object-fit:contain;border-radius:50%}
+.brand-logo{width:60px;height:60px;flex:0 0 60px;object-fit:contain;border-radius:50%}
 .footer .brand-logo{width:56px;height:56px;flex-basis:56px}
-.hero.hero-carousel{min-height:0;aspect-ratio:16/9;padding:0;display:block;background:#183d2a}
+.hero.hero-carousel{min-height:0;padding:0;display:block;background:#183d2a;transition:aspect-ratio .55s ease}
 .hero-carousel::after{display:none}
 .hero-carousel .hero-banner-slide{opacity:0;object-fit:cover;transition:opacity .55s ease}
 .hero-carousel .hero-banner-slide-active{opacity:1}
@@ -24,14 +24,21 @@ html.site-motion-ready .site-reveal:not(.is-visible){opacity:0;transform:transla
 .home-featured-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1100px;margin:0 auto 28px}
 .home-featured-photos img{display:block;width:100%;max-width:243px;height:auto;aspect-ratio:243/406;justify-self:center;object-fit:cover;border-radius:10px;box-shadow:0 10px 24px #20362a20}
 .home-featured-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin:0 auto}
+.nursery-video-carousel{width:min(100%,960px);margin:0 auto;overflow:hidden}
+.nursery-video-track{display:flex;width:100%;transition:transform .55s ease}
+.nursery-video-slide{flex:0 0 100%;min-width:0}
 .nursery-video-frame{width:min(100%,960px);margin:0 auto;overflow:hidden;border-radius:12px;background:#183d2a;box-shadow:0 12px 32px #183d2a1c}
 .nursery-video-frame video{display:block;width:100%;max-height:75vh;object-fit:contain}
+.nursery-video-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(100%,960px);margin:16px auto 0}
+.nursery-video-controls p{margin:0;color:#53675a;font-size:13px}
+.nursery-video-controls button{min-height:44px;padding:9px 16px;border:1px solid #285d3d;border-radius:7px;background:#fffdf8;color:#285d3d;font:600 13px 'DM Sans',sans-serif;cursor:pointer}
+.nursery-video-controls button:hover{background:#edf4eb}
 .footer{grid-template-columns:minmax(0,1.3fr) minmax(140px,.8fr) minmax(240px,1.1fr);align-items:start;gap:38px;padding:54px 7% 22px;border-top:4px solid #c6a84b;background:linear-gradient(135deg,#123b2a,#1b4933)}
 .footer h4{margin:0 0 16px;color:#f1dfaa;font-size:19px}
 .footer .brand{max-width:none;gap:14px;color:#fff;font-size:15px;line-height:1.35}
 .footer .brand>span:last-child{min-width:0}
 .footer .brand small{color:#c8d8c8;font-size:10px;letter-spacing:1.4px}
-.footer .brand-logo{width:60px;height:60px;flex-basis:60px}
+.footer .brand-logo{width:80px;height:80px;flex-basis:80px}
 .footer-brand>p{margin:16px 0 0;color:#d3e2d5;font-size:13px}
 .footer-navigation{display:grid;align-content:start;gap:6px}
 .footer-navigation a{display:flex;align-items:center;min-height:40px;color:#d3e2d5;font-size:15px;font-weight:500;transition:color .18s ease,transform .18s ease}
@@ -41,11 +48,18 @@ html.site-motion-ready .site-reveal:not(.is-visible){opacity:0;transform:transla
 .footer-phone-list{display:flex;flex-direction:column;gap:7px;margin-top:14px}
 .footer-phone-list a{display:flex;align-items:center;gap:8px;color:#dce8dd}
 .footer-phone-list svg{flex:0 0 15px;color:#dfc26b}
+.footer-phone-list strong{font-size:12px}
+.footer-business-email{display:flex!important;align-items:center;gap:8px;margin-top:14px;overflow-wrap:anywhere}
+.footer-business-email svg{flex:0 0 15px;color:#dfc26b}
+.footer-business-links{display:grid;gap:4px;margin-top:14px}
+.footer-business-links strong,.footer-services strong{color:#f1dfaa}
+.footer-business-links a{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.footer-business-links svg{flex:0 0 16px;color:#dfc26b}
+.footer-services{margin-top:14px;line-height:1.75}
 .footer-contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .footer .footer-contact-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 14px;border:1px solid #ffffff3d;border-radius:8px;background:#ffffff12;color:#fff;font-size:13px;font-weight:600;line-height:1}
 .footer .footer-whatsapp-button{background:#138b51;border-color:#138b51}
 .footer .footer-contact-button:hover{filter:brightness(1.12)}
-.footer .copyright{margin:6px 0 0;padding-top:18px;border-top:1px solid #ffffff30;color:#c5d6c9;font-size:12px;line-height:1.6}
 .search-box input{min-width:0;flex:1}
 .gallery-preview-button{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
 .home-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -89,7 +103,7 @@ html.site-motion-ready .site-reveal:not(.is-visible){opacity:0;transform:transla
   .site-header{position:sticky;flex-wrap:nowrap;gap:10px;padding:12px 4%;z-index:10}
   .brand{min-width:0;max-width:calc(100% - 160px);gap:8px;line-height:1.2}
   .brand>span:last-child{min-width:0}
-  .brand-logo{width:44px;height:44px;flex-basis:44px}
+  .brand-logo{width:52px;height:52px;flex-basis:52px}
   .mobile-menu-toggle{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid #dfe8dc;border-radius:8px;background:#fff;color:#285d3d;cursor:pointer}
   .site-header nav.site-nav{display:none;position:absolute;top:calc(100% + 1px);left:12px;right:12px;z-index:11;width:auto;max-height:calc(100vh - 100px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:2px;padding:8px;background:#fffdf8;border:1px solid #e3ebe1;border-radius:10px;box-shadow:0 14px 34px #20362a24}
   .site-header nav.site-nav.is-open{display:flex}
@@ -102,7 +116,6 @@ html.site-motion-ready .site-reveal:not(.is-visible){opacity:0;transform:transla
   .floating-contact-actions{display:grid;position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:20;gap:10px}
   .floating-contact-actions .floating-call{grid-row:1}
   .floating-contact-actions .floating-whatsapp{grid-row:2}
-  body{padding-bottom:144px}
   .section,.page-wrap{padding:50px 5%}
   .hero{min-height:480px;padding:64px 7%}
   .hero-content{max-width:100%}
@@ -117,8 +130,7 @@ html.site-motion-ready .site-reveal:not(.is-visible){opacity:0;transform:transla
   .home-gallery-grid a{height:220px}
   .home-nursery-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .home-landscaping-grid{grid-template-columns:minmax(0,1fr)}
-  .footer{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .copyright{grid-column:1/-1}
+  .footer{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:160px}
   .map-panel iframe{width:100%;max-width:100%}
   .category-filters button,.faq-category-filters button,.blog-category-filters button{min-height:44px}
 }
@@ -128,11 +140,12 @@ html.site-motion-ready .site-reveal:not(.is-visible){opacity:0;transform:transla
   .nursery-video-section{padding:26px 12px}
   .nursery-video-frame{width:min(100%,320px)}
   .nursery-video-frame video{max-height:70vh}
+  .nursery-video-controls{width:min(100%,320px)}
   .footer-brand{grid-column:auto}
   .site-header{gap:7px;padding:10px 12px}
   .brand{max-width:calc(100% - 156px);font-size:11px}
   .brand small{font-size:8px;letter-spacing:1.2px}
-  .brand-logo{width:40px;height:40px;flex-basis:40px}
+  .brand-logo{width:48px;height:48px;flex-basis:48px}
   .header-actions{gap:5px}
   .section,.page-wrap{padding:42px 16px}
   .page-title{margin-bottom:28px}
@@ -169,8 +182,7 @@ html.site-motion-ready .site-reveal:not(.is-visible){opacity:0;transform:transla
   .gallery-lightbox-next{right:0}
   .gallery-lightbox-close{top:0;right:0}
   .gallery-lightbox-figure figcaption{padding:12px 54px 0}
-  .footer{grid-template-columns:minmax(0,1fr);gap:20px;padding:38px 6% 20px}
-  .copyright{grid-column:auto}
+  .footer{grid-template-columns:minmax(0,1fr);gap:20px;padding:38px 6% 160px}
   .about-visit .hero-buttons{width:100%}
   .about-visit .button{width:100%}
   .contact-content{gap:16px}
@@ -184,7 +196,7 @@ html.site-motion-ready .site-reveal:not(.is-visible){opacity:0;transform:transla
 
 @media(max-width:390px){
   .brand{max-width:calc(100% - 154px);font-size:10px;gap:6px}
-  .brand-logo{width:36px;height:36px;flex-basis:36px}
+  .brand-logo{width:44px;height:44px;flex-basis:44px}
   .plant-grid{grid-template-columns:minmax(0,1fr)}
   .plant-card .plant-image{height:auto;aspect-ratio:4/3}
   .plant-card-actions{align-items:center;flex-direction:row}

@@ -4,4 +4,10 @@
 .map-panel iframe{display:block;width:100%;height:330px;border:0;border-radius:8px;margin-bottom:16px}
 .contact-phone-list{display:flex;flex-direction:column;gap:8px;margin-top:18px}
 .contact-phone-list a{display:inline-flex;align-items:center;gap:8px;color:#285d3d;font-size:14px;font-weight:700}
+.contact-panel h3{margin:22px 0 8px;font:600 17px 'Playfair Display',serif;color:#214b35}
+.contact-business-list{margin:0;padding-left:20px;color:#53675a;font-size:14px;line-height:1.8}
+.contact-business-list a,.contact-email{color:#285d3d;font-weight:600;overflow-wrap:anywhere}
+.contact-social-list a{display:inline-flex;align-items:center;gap:8px}
+.contact-social-list svg{flex:0 0 16px}
+.contact-email{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:14px}
 @media(max-width:750px){.contact-content{grid-template-columns:1fr}.map-panel{padding:22px 16px}.map-panel iframe{height:280px}}

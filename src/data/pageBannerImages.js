@@ -9,7 +9,7 @@ export const nurseryPageBannerImages = [
   },
   {
     src: '/page-banners/nursery-banner-entrance.png',
-    alt: 'Sri Satyajanaki Durga Nursery Gardens entrance',
+    alt: 'Sri Satya Janaki Durga Nursery Gardens entrance',
   },
   {
     src: '/page-banners/nursery-banner-topiary-rows.png',
@@ -21,7 +21,7 @@ export const nurseryPageBannerImages = [
   },
   {
     src: '/page-banners/nursery-branded.jpg',
-    alt: 'Sri Satyajanaki Durga Nursery Gardens among flowering plants',
+    alt: 'Sri Satya Janaki Durga Nursery Gardens among flowering plants',
     objectFit: 'contain',
   },
   {

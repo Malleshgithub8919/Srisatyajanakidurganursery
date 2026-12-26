@@ -5,18 +5,18 @@ import { plants } from '../data/plants'
 import { business } from '../config/business'
 import { webpImageSrc } from './images'
 
-const defaultDescription = 'Explore flowering, fruit, indoor and ornamental plants at Sri Satyajanaki Durga Nursery Gardens in Kadiam, Andhra Pradesh.'
+const defaultDescription = `Explore plants, bonsai and topiary services at ${business.name} in Kadiam, Andhra Pradesh.`
 const siteOrigin = import.meta.env.VITE_SITE_URL?.replace(/\/+$/, '')
 const socialImage = '/banners/nursery-brand-banner.png'
 
 const staticPages = {
   '/': {
-    title: 'Sri Satyajanaki Durga Nursery Gardens | Kadiam',
-    description: 'Visit Sri Satyajanaki Durga Nursery Gardens in Kadiam for flowering, fruit, indoor and ornamental plants, plus gardening inspiration.',
+    title: `${business.name} | Kadiam`,
+    description: `Visit ${business.name} in Kadiam for all kinds of plants, bonsai and topiary specialists.`,
   },
   '/about': {
-    title: 'About Our Nursery in Kadiam | Sri Satyajanaki Durga',
-    description: 'Learn about Sri Satyajanaki Durga Nursery Gardens, our plant collection and our work helping people create greener spaces in Kadiam.',
+    title: `About Our Nursery in Kadiam | ${business.name}`,
+    description: `Learn about ${business.name}, our plant collection and services in Kadiam.`,
   },
   '/plants': {
     title: 'Plants Nursery in Kadiam | Plants & Topiary Collection',
@@ -24,23 +24,23 @@ const staticPages = {
   },
   '/gardening': {
     title: 'Gardening & Landscaping Ideas | Kadiam Nursery',
-    description: 'Explore plant-care guides, gardening ideas and landscaping inspiration from Sri Satyajanaki Durga Nursery Gardens in Kadiam.',
+    description: `Explore plant-care guides, gardening ideas and landscaping inspiration from ${business.name} in Kadiam.`,
   },
   '/gallery': {
-    title: 'Nursery Gallery | Sri Satyajanaki Durga Gardens',
-    description: 'View photographs of plants, topiary, nursery growing areas and garden displays at Sri Satyajanaki Durga Nursery Gardens.',
+    title: `Nursery Gallery | ${business.name}`,
+    description: `View photographs of plants, topiary, nursery growing areas and garden displays at ${business.name}.`,
   },
   '/faqs': {
     title: 'Nursery FAQs | Plants, Orders & Gardening',
-    description: 'Find answers about plant availability, orders, nursery visits, delivery and gardening at Sri Satyajanaki Durga Nursery Gardens.',
+    description: `Find answers about plant availability, orders, nursery visits, delivery and gardening at ${business.name}.`,
   },
   '/blog': {
-    title: 'Gardening Tips & Plant Care | Sri Satyajanaki Durga',
-    description: 'Read practical plant-care and gardening articles from Sri Satyajanaki Durga Nursery Gardens in Kadiam, Andhra Pradesh.',
+    title: `Gardening Tips & Plant Care | ${business.name}`,
+    description: `Read practical plant-care and gardening articles from ${business.name} in Kadiam, Andhra Pradesh.`,
   },
   '/contact': {
-    title: 'Contact Nursery in Kadiam | Sri Satyajanaki Durga',
-    description: 'Contact or get directions to Sri Satyajanaki Durga Nursery Gardens in Kadiam, Andhra Pradesh, for plant and gardening enquiries.',
+    title: `Contact Nursery in Kadiam | ${business.name}`,
+    description: `Contact ${business.name} in Kadiam for plants, bonsai, topiary and gardening enquiries.`,
   },
 }
 
@@ -53,7 +53,7 @@ function getPage(pathname) {
     return plant
       ? {
           title: `${plant.name} | Plants Nursery in Kadiam`,
-          description: `${plant.description} Ask Sri Satyajanaki Durga Nursery Gardens in Kadiam about current availability and care.`,
+          description: `${plant.description} Ask ${business.name} in Kadiam about current availability and care.`,
           image: plant.image,
         }
       : { title: `Plant Not Found | ${business.name}`, description: defaultDescription, noindex: true }
@@ -124,11 +124,21 @@ function getStructuredData(pathname, page, canonicalUrl, origin) {
     '@type': 'GardenStore',
     name: business.name,
     description: defaultDescription,
-    telephone: business.phoneNumbers.map(phone => phone.display),
+    email: business.email,
+    url: business.websites[0].url,
+    sameAs: business.socialMedia.map(profile => profile.url),
+    knowsAbout: business.services,
+    telephone: business.phoneNumbers.map(phone => `+${phone.digits}`),
+    contactPoint: business.phoneNumbers.map(phone => ({
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      name: phone.name,
+      telephone: `+${phone.digits}`,
+    })),
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Dosalamma Colony Road, near Sir Arthur Cotton Nursery Association, Kadiyapulanka',
-      addressLocality: 'Kadiam',
+      streetAddress: 'Kadiyapulanka',
+      addressLocality: 'Kadiyam Mandal, E.G. District',
       addressRegion: 'Andhra Pradesh',
       postalCode: '533126',
       addressCountry: 'IN',
